@@ -1,24 +1,22 @@
 package com.TaskManage.Service;
 
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.util.List;
-import java.util.Optional;
 
-
+import com.TaskManage.Entity.Board;
 import com.TaskManage.Entity.BoardCard;
 import com.TaskManage.Entity.BoardColumn;
 import com.TaskManage.Entity.Issue;
-
-
-import com.TaskManage.Entity.Board;
+import com.TaskManage.Enum.IssueStatus;
 import com.TaskManage.Repository.BoardCardRepository;
 import com.TaskManage.Repository.BoardColumnRepository;
 import com.TaskManage.Repository.BoardRepository;
 import com.TaskManage.Repository.IssueRepository;
-import com.TaskManage.Enum.IssueStatus;
-import java.util.Objects;
 
 
 
@@ -36,9 +34,11 @@ public class BoardService {
     @Autowired
     private IssueRepository issueRepo;
 
+    @SuppressWarnings("null")
     public Board createBoard(Board br) {
         return boardRepo.save(br);
     }
+    @SuppressWarnings("null")
     public Optional<Board> getByBoardId(Long id){
         return boardRepo.findById(id);
     }
@@ -50,9 +50,11 @@ public class BoardService {
     }
     @Transactional
     public BoardCard addIssueToBoard(Long boardId,Long columnId,Long issueId){
+        @SuppressWarnings("null")
         Issue issue = issueRepo.findById(issueId).orElseThrow(() -> new RuntimeException("Issue not found"));
 
         cardRepo.findByIssueId(issueId).ifPresent(cardRepo::delete);
+        @SuppressWarnings("null")
         BoardColumn column= columnRepo.findById(columnId).orElseThrow(()->new RuntimeException("Column not found"));
 
         if(column.getWipLimit() > 0){
@@ -77,10 +79,13 @@ public class BoardService {
         return card;
     }
 
+    @SuppressWarnings("null")
     @Transactional
     public void moveCards(Long boardId, Long columnId, Long CardId, int position, String performedBy){
+        @SuppressWarnings("null")
         BoardCard movedCard = cardRepo.findById(CardId).orElseThrow(()->new RuntimeException("Card not found"));
         BoardColumn fromColumn=movedCard.getColumn();
+        @SuppressWarnings("null")
         BoardColumn toColumn= columnRepo.findById(columnId).orElseThrow(()->new RuntimeException("Column not found"));
         if(toColumn.getWipLimit()>0){
             long count = cardRepo.countByBoardIdAndColumn_Id(boardId,columnId);

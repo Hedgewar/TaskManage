@@ -28,6 +28,7 @@ public class JWTUtil {
     }
     key=Keys.hmacShaKeyFor(secret.getBytes());
     }
+    @SuppressWarnings("deprecation")
     public String generateToken(UserAuth user){
         Set<Permission>permission=RolePermissionConfig.getRoleBasedPermissions().get(user.getRole());
         return Jwts.builder()

@@ -28,6 +28,7 @@ public class ReportingService {
 	
 	public Map<String,Object>burndown(Long sprintId){
 		
+		@SuppressWarnings("null")
 		Sprint sprint = sprintRepo.findById(sprintId).orElseThrow(()-> new RuntimeException("sprint not found"));
 		List<Issue>issues=issueRepo.findBySprintId(sprintId);
 		
@@ -90,6 +91,7 @@ public class ReportingService {
 	
 	
 	public Map<String,Object>epicReport(Long epicId){
+		@SuppressWarnings("null")
 		List<Issue> stories = issueRepo.findById(epicId)
 			.map(List::of)
 			.orElseGet(List::of);

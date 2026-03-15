@@ -34,7 +34,9 @@ public class SprintService {
     }
     @Transactional
     public Issue assignIssueToSprint(Long sprintId,Long issueId){
+        @SuppressWarnings("null")
         Sprint sprint =sprintRepo.findById(sprintId).orElseThrow(()->new RuntimeException("Sprint is not found"));
+        @SuppressWarnings("null")
         Issue issue = issueRepo.findById(issueId).orElseThrow(()-> new RuntimeException("Issue not found"));
         if(sprint.getState()==SprintState.COMPLETED){
             throw new RuntimeException("can not add task to completed sprint");
@@ -44,6 +46,7 @@ public class SprintService {
     }
     @Transactional
     public Sprint startSprint(Long sprintId){
+        @SuppressWarnings("null")
         Sprint sprint =sprintRepo.findById(sprintId).orElseThrow(()->new RuntimeException("Sprint is not found"));
         if(sprint.getState()!=SprintState.PLANNED){
             throw new RuntimeException("can not start sprint that is not in planned state");
@@ -56,6 +59,7 @@ public class SprintService {
     }
     @Transactional
     public Sprint completeSprint(Long sprintId){
+        @SuppressWarnings("null")
         Sprint sprint =sprintRepo.findById(sprintId).orElseThrow(()->new RuntimeException("Sprint is not found"));
         if(sprint.getState()!=SprintState.ACTIVE){
             throw new RuntimeException("can not complete sprint that is not in active state");
@@ -75,6 +79,7 @@ public class SprintService {
         return sprintRepo.save(sprint);
     }
     public Map<String,Object>getBurnDownData(Long sprintId){
+        @SuppressWarnings("null")
         Sprint sprint =sprintRepo.findById(sprintId).orElseThrow(()->new RuntimeException("Sprint is not found"));
         LocalDateTime startDate=sprint.getStartDate();
         LocalDateTime endDate=sprint.getEndDate() !=null ? sprint.getEndDate() : LocalDateTime.now();

@@ -66,6 +66,7 @@ public class IssueService {
         return issueCommentRepo.save(comment);
     }
     public IssueDTO getIssueById(Long id){
+        @SuppressWarnings("null")
         Issue issue=issueRepo.findById(id).orElseThrow(()->new RuntimeException("Issue not found"));
         return toDTO(issue);
     }
@@ -77,12 +78,14 @@ public class IssueService {
     }
     @Transactional
     public IssueDTO updateIssueStatus(Long id,IssueStatus status,String performBy){
+        @SuppressWarnings("null")
         Issue issue=issueRepo.findById(id).orElseThrow(()->new RuntimeException("Issue not found"));
         IssueStatus newStatus = issue.getIssueStatus();
         issue.setIssueStatus(newStatus);
         issue.getUpdatedAt();
         return toDTO(issue);
     }
+    @SuppressWarnings("null")
     @Transactional
     public Sprint createSprint(Sprint sprint){
         return sprintRepo.save(sprint);

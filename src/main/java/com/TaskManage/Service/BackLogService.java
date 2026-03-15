@@ -1,19 +1,22 @@
 package com.TaskManage.Service;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import com.TaskManage.Entity.Issue;
-import com.TaskManage.Repository.IssueRepository;
-import com.TaskManage.Repository.SprintRepository;
-import jakarta.transaction.Transactional;
 import com.TaskManage.Entity.Sprint;
 import com.TaskManage.Enum.IssueType;
 import com.TaskManage.Enum.SprintState;
-import java.util.Map;
-import java.util.HashMap;
-import java.util.ArrayList;
-import java.util.Collections;
+import com.TaskManage.Repository.IssueRepository;
+import com.TaskManage.Repository.SprintRepository;
+
+import jakarta.transaction.Transactional;
 
 
 
@@ -33,11 +36,13 @@ public class BackLogService {
     public void recordBackLog(Long projectId, List<Long>orderedIssueIds){
         int position=0;
         for(Long issueId:orderedIssueIds){
+            @SuppressWarnings("null")
             Issue issue=issueRepo.findById(issueId).orElseThrow(()->new RuntimeException("Issue not found with id: "+issueId));
             issue.setBackLogPosition(position++);
             issueRepo.save(issue);
         }
     }
+    @SuppressWarnings("null")
     @Transactional
     public Issue addIssueToSprint(Long issueId, Long sprintId){
         Issue issue=issueRepo.findById(issueId).orElseThrow(()->new RuntimeException("Issue not found with id: "+issueId));
@@ -50,6 +55,7 @@ public class BackLogService {
         issue.setBackLogPosition(null);
         return issueRepo.save(issue);   
     }
+    @SuppressWarnings("unchecked")
     public Map<String,Object>getBackLogHierarchy(Long projectId){
         List<Issue>backLog=getBackLog(projectId);
         Map<Long,Map<String,Object>>epicMap=new HashMap<>();

@@ -70,10 +70,12 @@ public class IntegrationService {
 				
 				if(!(obj instanceof Map) ) continue;
 				
+				@SuppressWarnings("unchecked")
 				Map<String,Object> c = (Map<String,Object>)obj;
 				
 				String msg = (String) c.get("message");
 				
+				@SuppressWarnings("unchecked")
 				Map<String,Object> authorMap = (Map<String,Object>) c.get("author");
 				String author = authorMap !=null ?(String)authorMap.get("name"): "Unknown";
 				
@@ -89,10 +91,12 @@ public class IntegrationService {
 				return;
 			}
 			
+			@SuppressWarnings("unchecked")
 			Map<String,Object> pr =(Map<String,Object>)prObj;
 			String title = (String)pr.get("title");
 			
 			
+			@SuppressWarnings("unchecked")
 			Map<String,Object>userMap= (Map<String,Object>)pr.getOrDefault("user",Map.class);
 			
 			String author = (String)userMap.getOrDefault("login", "Unknown");
@@ -161,8 +165,10 @@ public class IntegrationService {
 	    String image =(String) payload.get("from");
 	    
 	    
-	    Map<String,Object> actor=(Map<String,Object>) payload.get("Actor");
-	    Map<String,Object> attributes=actor !=null? (Map<String,Object>)actor.get("Attribute"):null;
+	    @SuppressWarnings("unchecked")
+		Map<String,Object> actor=(Map<String,Object>) payload.get("Actor");
+	    @SuppressWarnings("unchecked")
+		Map<String,Object> attributes=actor !=null? (Map<String,Object>)actor.get("Attribute"):null;
 	    
 	    String containerName=attributes !=null? (String)attributes.get("Name"):"";
 	    String imageName=attributes !=null? (String)attributes.get("image"):image;
